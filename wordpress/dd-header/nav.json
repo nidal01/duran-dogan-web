@@ -1,0 +1,59 @@
+[
+  { "label": "Anasayfa", "href": "/" },
+  { "label": "Hakkımızda", "href": "/hakkimizda/" },
+  {
+    "label": "Üretim",
+    "href": "#",
+    "children": [
+      { "label": "Gloss & Green", "href": "/gloss-green/" },
+      { "label": "Üretim Süreçleri", "href": "/uretim-surecleri/" }
+    ]
+  },
+  {
+    "label": "Kalite Yönetim Sistemi",
+    "href": "#",
+    "children": [
+      { "label": "Kalite Güvence Yönetim Sistemi", "href": "/kalite-guvence-yonetim-sistemi/" },
+      { "label": "Ürün Güvenliği", "href": "/urun-guvenligi/" },
+      { "label": "Çevre ve Sürdürülebilirlik", "href": "/cevre-ve-surdurulebilirlik/" },
+      { "label": "İş Sağlığı ve Güvenliği", "href": "/is-sagligi-ve-guvenligi/" },
+      { "label": "BGYS Politikamız", "href": "/bgys-politikamiz/" }
+    ]
+  },
+  {
+    "label": "Sürdürülebilirlik",
+    "href": "#",
+    "children": [
+      {
+        "label": "Sürdürülebilirlik Stratejimiz ve Uygulamalarımız",
+        "href": "/our-process/"
+      },
+      { "label": "Biyoçeşitlilik ve Çevresel Etki", "href": "/biyocesitlilik-ve-cevresel-etki/" },
+      { "label": "Sosyal Uygunluk ve Etik", "href": "/sosyal-uygunluk-ve-etik/" },
+      { "label": "Sürdürülebilirlik Raporlamaları", "href": "/surdurulebilirlik-raporlamalari/" }
+    ]
+  },
+  {
+    "label": "Portföyümüz",
+    "href": "/portfoyumuz/",
+    "children": [
+      { "label": "Butik", "href": "/butik/" },
+      { "label": "Medikal", "href": "/medikal/" },
+      { "label": "Kişisel Bakım", "href": "/kisisel-bakim/" },
+      { "label": "İçecek", "href": "/icecek/" },
+      { "label": "Gıda", "href": "/gida-urunlerimiz/" },
+      { "label": "Ev Ürünleri", "href": "/ev-urunleri/" }
+    ]
+  },
+  {
+    "label": "Yatırımcı İlişkileri",
+    "href": "#",
+    "children": [
+      { "label": "Kurumsal", "href": "/kurumsal/" },
+      { "label": "Yıllık Faliyet Raporları", "href": "/yillik-faliyet-raporlari/" },
+      { "label": "Finansal Bilgiler", "href": "/finansal-bilgiler/" }
+    ]
+  },
+  { "label": "İK", "href": "/insan-kaynaklari/" },
+  { "label": "İletişim", "href": "/iletisim/" }
+]

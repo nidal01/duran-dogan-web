@@ -1,26 +1,245 @@
 @import "tailwindcss";
 
 :root {
+  --dd-primary: #8e292b;
+  --dd-primary-dark: #882731;
+  --dd-dark: #0b0d26;
+  --dd-light: #f8f8f8;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #181d4e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-dd-primary: var(--dd-primary);
+  --color-dd-dark: var(--dd-dark);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-outfit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body:has(#dd-mobile-menu-toggle:checked),
+body.dd-menu-open {
+  overflow: hidden;
+}
+
+/* Menü görünürlüğü — peer + body sınıfı (JS ile kapatınca da çalışır) */
+#dd-mobile-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.dd-menu-open #dd-mobile-overlay,
+body:has(#dd-mobile-menu-toggle:checked) #dd-mobile-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#dd-mobile-menu-toggle:checked ~ #dd-header {
+  z-index: 620;
+}
+
+#dd-mobile-menu-toggle:checked ~ #dd-header .dd-menu-icon-open {
+  display: none;
+}
+
+#dd-mobile-menu-toggle:checked ~ #dd-header .dd-menu-icon-close {
+  display: block;
+}
+
+#dd-mobile-menu-toggle ~ #dd-header .dd-menu-icon-close {
+  display: none;
+}
+
+.dd-mobile-link:active,
+.dd-mobile-cta:active {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dd-mobile-details[open] > summary.dd-mobile-link {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+.dd-mobile-details summary {
+  list-style: none;
+}
+
+.dd-mobile-details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Mobil uyum — ortak section yardımcıları */
+.section-container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+.heading-section {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+/* Sabit header + alt bar boşluğu */
+main,
+.dd-home-main {
+  padding-top: 3.5rem;
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* WordPress embed — üst boşluk WP dd-header CSS ile */
+body.dd-wp-embed main.dd-home-main,
+body.dd-wp-embed .dd-home-main {
+  padding-top: 0;
+}
+
+@media (min-width: 640px) {
+  main {
+    padding-top: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    padding-bottom: 0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+::selection {
+  background: #8e292b;
+  color: white;
+}
+
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  min-height: auto;
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    display: grid;
+    min-height: 100svh;
+  }
+}
+
+.hero-ken-burns {
+  animation: hero-ken-burns 18s ease-in-out infinite alternate;
+}
+
+@media (max-width: 1023px) {
+  .hero-ken-burns {
+    animation: none;
+  }
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns {
+    animation: none;
+  }
+
+  .hero-slide-layer {
+    animation: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .hero-slide-layer:not(:first-child) {
+    display: none;
+  }
+}
+
+/* Hero slayt — saf CSS, mobil Chrome'da JS olmadan döner */
+@keyframes hero-slide-cycle {
+  0%,
+  26% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+  }
+  33%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+.hero-slide-layer {
+  animation: hero-slide-cycle var(--hero-cycle, 24s) infinite;
+}
+
+.hero-slide-layer-0 {
+  animation-delay: 0s;
+}
+
+.hero-slide-layer-1 {
+  animation-delay: calc(-1 * var(--hero-step, 8s));
+}
+
+.hero-slide-layer-2 {
+  animation-delay: calc(-2 * var(--hero-step, 8s));
+}
+
+@media (min-width: 1024px) {
+  #hero .relative.flex.w-full.flex-col.gap-6 {
+    position: relative;
+    min-height: 100%;
+  }
 }

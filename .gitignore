@@ -16,6 +16,10 @@
 # next.js
 /.next/
 /out/
+/out-wp/
+
+# WP static export (npm run build:wp-home)
+/wordpress/dd-homepage/static/
 
 # production
 /build
